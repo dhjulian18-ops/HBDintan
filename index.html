@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kado Ulang Tahun Ajaib — Penuh cinta, keajaiban, dan kebahagiaan untukmu!">
+    <title>🎀 Happy Birthday! — Dreamy Gift</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Kanvas Partikel Mengambang -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Aurora blob latar (CSS) -->
+    <div class="aurora-blob blob-a" aria-hidden="true"></div>
+    <div class="aurora-blob blob-b" aria-hidden="true"></div>
+    <div class="aurora-blob blob-c" aria-hidden="true"></div>
+
+    <main id="app">
+
+        <!-- ═══════════════════════════════
+             LAYAR 1 — KOTAK KADO
+             ═══════════════════════════════ -->
+        <section id="s-gift" class="screen is-active">
+            <p class="eyebrow">✨ Ada kejutan spesial untukmu ✨</p>
+            <h1 class="hero-title">Hei, Intan! 👋</h1>
+            <p class="hero-sub">Ada kado kecil dari sahabatmu untuk merayakan hari spesialmu! 🎁</p>
+
+            <button id="btn-open-gift" class="gift-box-btn" aria-label="Buka kotak kado">
+                <div class="gift-lid">
+                    <div class="gift-bow">🎀</div>
+                </div>
+                <div class="gift-body">
+                    <div class="gift-ribbon-v"></div>
+                    <span class="gift-emoji">🎁</span>
+                </div>
+                <div class="gift-shine"></div>
+            </button>
+
+            <p class="tap-hint">Ketuk kotak untuk membuka 🎀</p>
+        </section>
+
+        <!-- ═══════════════════════════════
+             LAYAR 2 — KARTU UCAPAN 3D
+             ═══════════════════════════════ -->
+        <section id="s-card" class="screen">
+            <div class="screen-topbar">
+                <h2 class="section-title">💌 Kartu Untukmu</h2>
+                <button id="btn-music" class="pill-btn" aria-label="Putar atau hentikan musik">
+                    <span id="music-icon">🎵</span>
+                    <span id="music-label">Putar</span>
+                </button>
+            </div>
+
+            <!-- Kartu 3D -->
+            <div class="card-scene" id="card-scene" role="button" tabindex="0" aria-label="Ketuk untuk membuka kartu">
+                <div class="card-book" id="card-book">
+                    <!-- Cover -->
+                    <div class="card-cover">
+                        <div class="cover-pattern"></div>
+                        <div class="cover-deco">🌸</div>
+                        <p class="cover-title">Untuk Intan 💖</p>
+                        <p class="cover-hint">Ketuk untuk membuka~</p>
+                    </div>
+                    <!-- Isi Kartu -->
+                    <div class="card-inside">
+                        <!-- Galeri Polaroid -->
+                        <div class="polaroid-row">
+                            <!-- Ganti src dengan foto asli: assets/foto1.jpg -->
+                            <div class="polaroid tilt-left">
+                                <img src="assets/polaroid_cat.png" alt="Foto 1" id="photo-1">
+                                <p>Lucu! 🐱</p>
+                            </div>
+                            <div class="polaroid tilt-none pop">
+                                <img src="assets/polaroid_bear.png" alt="Foto Utama" id="photo-2">
+                                <p>HBD Intan 🥳</p>
+                            </div>
+                            <div class="polaroid tilt-right">
+                                <img src="assets/polaroid_balloons.png" alt="Foto 3" id="photo-3">
+                                <p>Terbang Tinggi 🎈</p>
+                            </div>
+                        </div>
+                        <!-- Pesan -->
+                        <div class="card-msg">
+                            <p class="card-greeting">🎉 Happy Birthday Intan! 🎉</p>
+                            <p>Di hari yang istimewa ini semoga setiap doa dan impianmu terkabul. Semoga hidupmu selalu dipenuhi kebahagiaan, tawa, dan cinta yang berlimpah!</p>
+                            <p class="card-sign">— Dari sahabat terbaikmu ✨</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="card-nav" class="bottom-nav hidden">
+                <button id="btn-to-game" class="cta-btn">Main Game Seru! 🎮</button>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════
+             LAYAR 3 — GAME TANGKAP HADIAH
+             ═══════════════════════════════ -->
+        <section id="s-game" class="screen">
+            <h2 class="section-title">🎈 Tangkap Hadiahnya!</h2>
+            <p class="screen-sub">Gerakkan keranjang untuk menangkap balon & hadiah yang jatuh</p>
+
+            <div class="hud-bar">
+                <div class="hud-chip">🎁 <strong id="g-score">0</strong>/10</div>
+                <div class="hud-chip" id="g-lives-chip">❤️❤️❤️</div>
+                <div class="hud-chip">⏱ <strong id="g-timer">30</strong>s</div>
+            </div>
+
+            <div id="game-field" class="game-field">
+                <!-- Partikel game dirender JS -->
+                <div id="basket" class="basket">
+                    <span class="basket-emoji">🧺</span>
+                </div>
+            </div>
+
+            <div id="game-over-overlay" class="game-overlay hidden">
+                <div class="overlay-card">
+                    <div class="overlay-icon" id="overlay-icon">🏆</div>
+                    <p class="overlay-title" id="overlay-title">Hebat!</p>
+                    <p class="overlay-sub" id="overlay-sub"></p>
+                    <button id="btn-retry" class="pill-btn pill-lg">Coba Lagi 🔄</button>
+                    <div id="overlay-next" class="hidden" style="margin-top:0.6rem">
+                        <button id="btn-to-cake" class="cta-btn">Ke Kue Ulang Tahun! 🎂</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════
+             LAYAR 4 — KUE & TIUP LILIN
+             ═══════════════════════════════ -->
+        <section id="s-cake" class="screen">
+            <h2 class="section-title">🎂 Tiup Lilinnya!</h2>
+            <p id="cake-sub" class="screen-sub">Ketuk setiap lilin untuk meniupnya satu per satu…</p>
+
+            <div class="cake-scene">
+                <!-- Lilin -->
+                <div class="candles-row">
+                    <div class="candle" id="c1" role="button" tabindex="0" aria-label="Lilin 1">
+                        <span class="flame" id="f1">🔥</span><span class="candle-body">🕯️</span>
+                    </div>
+                    <div class="candle" id="c2" role="button" tabindex="0" aria-label="Lilin 2">
+                        <span class="flame" id="f2">🔥</span><span class="candle-body">🕯️</span>
+                    </div>
+                    <div class="candle" id="c3" role="button" tabindex="0" aria-label="Lilin 3">
+                        <span class="flame" id="f3">🔥</span><span class="candle-body">🕯️</span>
+                    </div>
+                    <div class="candle" id="c4" role="button" tabindex="0" aria-label="Lilin 4">
+                        <span class="flame" id="f4">🔥</span><span class="candle-body">🕯️</span>
+                    </div>
+                    <div class="candle" id="c5" role="button" tabindex="0" aria-label="Lilin 5">
+                        <span class="flame" id="f5">🔥</span><span class="candle-body">🕯️</span>
+                    </div>
+                </div>
+
+                <!-- Kue Berlapis -->
+                <div class="cake">
+                    <div class="cake-layer top-layer">
+                        <div class="drip"></div>
+                        <span>🎂 HBD INTAN 🎂</span>
+                    </div>
+                    <div class="cake-layer mid-layer">
+                        <div class="drip"></div>
+                        <span>🌸 🌈 🌸</span>
+                    </div>
+                    <div class="cake-layer bot-layer">
+                        <div class="drip"></div>
+                        <span>💖 💜 💙 💛 💚</span>
+                    </div>
+                    <div class="cake-base"></div>
+                </div>
+            </div>
+
+            <!-- Final Modal -->
+            <div id="final-popup" class="final-popup hidden" role="dialog" aria-modal="true">
+                <div class="final-card">
+                    <div class="final-anim">🎉🎊🥳🎈🎀</div>
+                    <h3 class="final-title">Happy Birthday, Intan! ✨</h3>
+                    <p class="final-wish">Semoga hari-harimu selalu seru, penuh tawa, dan semua cita-citamu tercapai. Kamu adalah teman yang hebat! 🥳🌟</p>
+                    <button id="btn-replay" class="cta-btn" style="margin-top:1rem">Ulangi Kado 🔄</button>
+                </div>
+            </div>
+
+            <!-- Troll Screen (Real Madrid Prank) -->
+            <div id="troll-overlay" class="troll-overlay hidden" role="dialog" aria-modal="true">
+                <div class="troll-card">
+                    <div class="troll-logo-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" class="troll-madrid-logo" alt="Real Madrid Logo">
+                    </div>
+                    <h3 class="troll-title">HALA MADRID! 👑⚪</h3>
+                    <p class="troll-desc">Cieee... Selamat Ulang Tahun, Intan! Mulai hari ini kamu resmi dinobatkan sebagai <strong>Madridista Sejati! ⚽😜</strong></p>
+                    <div class="troll-actions">
+                        <button id="btn-troll-accept" class="cta-btn btn-troll">Hapus Logo Madrid! ❌</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
