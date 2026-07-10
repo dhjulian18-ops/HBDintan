@@ -92,11 +92,91 @@ body::before {
     pointer-events: none;
 }
 
+/* ── FLOATING POLAROIDS (latar) ───────────────── */
+.fp-wrap {
+    position: fixed;
+    pointer-events: none;
+    z-index: 2;
+    will-change: transform, opacity;
+}
+.fp-photo {
+    background: #fff;
+    border-radius: 6px;
+    padding: 5px 5px 16px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2);
+    transform-origin: center center;
+}
+.fp-photo img {
+    display: block;
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+.fp-photo .fp-label {
+    text-align: center;
+    font-size: 0.42rem;
+    font-weight: 700;
+    color: #aaa;
+    margin-top: 4px;
+    font-family: var(--font);
+    letter-spacing: 0.03em;
+}
+
+/* Float animations — 8 variants */
+@keyframes fp-float-0 {
+    0%   { transform: translateY(0px)   rotate(-8deg)  scale(1); opacity: 0; }
+    8%   { opacity: 0.85; }
+    50%  { transform: translateY(-55vh) rotate(6deg)   scale(1.04); opacity: 0.85; }
+    92%  { opacity: 0.7; }
+    100% { transform: translateY(-110vh) rotate(-4deg) scale(0.96); opacity: 0; }
+}
+@keyframes fp-float-1 {
+    0%   { transform: translateY(0px)   rotate(10deg)  scale(0.95); opacity: 0; }
+    8%   { opacity: 0.8; }
+    50%  { transform: translateY(-60vh) rotate(-5deg)  scale(1.03); opacity: 0.8; }
+    92%  { opacity: 0.65; }
+    100% { transform: translateY(-115vh) rotate(8deg)  scale(0.92); opacity: 0; }
+}
+@keyframes fp-float-2 {
+    0%   { transform: translateY(0px)   rotate(-5deg)  scale(1.02); opacity: 0; }
+    10%  { opacity: 0.75; }
+    48%  { transform: translateY(-52vh) rotate(9deg)   scale(1); opacity: 0.75; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-105vh) rotate(-7deg) scale(0.94); opacity: 0; }
+}
+@keyframes fp-float-3 {
+    0%   { transform: translateY(0px)   rotate(12deg)  scale(0.97); opacity: 0; }
+    9%   { opacity: 0.8; }
+    52%  { transform: translateY(-58vh) rotate(-8deg)  scale(1.05); opacity: 0.8; }
+    91%  { opacity: 0.6; }
+    100% { transform: translateY(-112vh) rotate(5deg)  scale(0.93); opacity: 0; }
+}
+@keyframes fp-float-4 {
+    0%   { transform: translateY(0px)   rotate(-14deg) scale(1.01); opacity: 0; }
+    8%   { opacity: 0.72; }
+    50%  { transform: translateY(-48vh) rotate(7deg)   scale(0.98); opacity: 0.72; }
+    92%  { opacity: 0.55; }
+    100% { transform: translateY(-100vh) rotate(-10deg) scale(0.9); opacity: 0; }
+}
+@keyframes fp-float-5 {
+    0%   { transform: translateY(0px)   rotate(7deg)   scale(0.96); opacity: 0; }
+    10%  { opacity: 0.78; }
+    55%  { transform: translateY(-62vh) rotate(-12deg) scale(1.02); opacity: 0.78; }
+    90%  { opacity: 0.58; }
+    100% { transform: translateY(-118vh) rotate(4deg)  scale(0.91); opacity: 0; }
+}
+@keyframes fp-sway {
+    0%,100% { margin-left: 0; }
+    25%  { margin-left: 14px; }
+    75%  { margin-left: -14px; }
+}
+
 /* ── MAIN CONTAINER ─────────────────────────── */
 #app {
     position: relative;
     z-index: 10;
-    width: min(92vw, 460px);
+    width: min(96vw, 560px);
 }
 
 /* ── SCREEN TRANSITIONS ─────────────────────── */
@@ -327,7 +407,7 @@ body::before {
 .card-book {
     position: relative;
     width: 100%;
-    min-height: 410px;
+    min-height: 560px;
     transform-style: preserve-3d;
     transition: transform 0.75s var(--ease-smooth);
 }
@@ -391,7 +471,7 @@ body::before {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 1.2rem 1.4rem;
+    padding: 1.6rem 1.8rem;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: #c77dff transparent;
@@ -399,48 +479,49 @@ body::before {
 
 .polaroid-row {
     display: flex;
-    gap: 0.7rem;
+    gap: 1rem;
     justify-content: center;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.4rem;
     width: 100%;
 }
 .polaroid {
     background: #fff;
-    padding: 5px 5px 14px;
-    border-radius: 6px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.12), 2px 2px 8px rgba(0,0,0,0.06);
-    width: 86px;
+    padding: 7px 7px 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.14), 3px 3px 10px rgba(0,0,0,0.08);
+    width: 130px;
     flex-shrink: 0;
     transition: transform 0.35s var(--ease-spring);
 }
-.polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 10; }
+.polaroid:hover { transform: scale(1.08) rotate(0deg) !important; z-index: 10; }
 .polaroid img {
-    width: 100%; height: 72px;
+    width: 100%; height: 110px;
     object-fit: cover;
-    border-radius: 3px;
+    border-radius: 4px;
 }
 .polaroid p {
-    font-size: 0.48rem;
+    font-size: 0.68rem;
     font-weight: 700;
     color: #888;
     text-align: center;
-    margin-top: 4px;
+    margin-top: 6px;
     white-space: nowrap;
 }
 .tilt-left  { transform: rotate(-5deg); }
-.tilt-none  { transform: translateY(-6px) scale(1.06); }
+.tilt-none  { transform: translateY(-8px) scale(1.06); }
 .tilt-right { transform: rotate(4deg); }
 
 .card-msg { color: #3a1060; text-align: center; width: 100%; }
 .card-greeting {
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.5rem;
     color: #9b5de5;
     text-align: center;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+    text-shadow: 0 2px 8px rgba(155,93,229,0.2);
 }
-.card-msg p { font-size: 0.84rem; line-height: 1.6; color: #5a3080; margin-bottom: 0.5rem; }
-.card-sign  { font-weight: 800; text-align: right; color: #d63384; font-size: 0.8rem !important; margin-top: 0.4rem; padding-right: 0.5rem; }
+.card-msg p { font-size: 1rem; line-height: 1.75; color: #5a3080; margin-bottom: 0.6rem; }
+.card-sign  { font-weight: 800; text-align: right; color: #d63384; font-size: 0.95rem !important; margin-top: 0.6rem; padding-right: 0.5rem; }
 
 /* ── SCREEN 3: GAME ─────────────────────────── */
 .hud-bar {
@@ -820,6 +901,49 @@ body::before {
 @keyframes wiggle-slow {
     0% { transform: rotate(-12deg); }
     100% { transform: rotate(12deg); }
+}
+
+/* ── CANDLE TOAST MESSAGE ───────────────────── */
+.candle-toast {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    background: linear-gradient(135deg, rgba(199,125,255,0.92), rgba(255,107,157,0.88));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    box-shadow: 0 8px 28px rgba(199,125,255,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 50;
+    transform: translateX(-50%);
+    animation: candle-toast-up 2.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+.candle-toast-emoji {
+    font-size: 1.1rem;
+    line-height: 1;
+    animation: candle-emoji-spin 0.6s var(--ease-spring) both;
+}
+.candle-toast-text {
+    font-family: var(--font);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    letter-spacing: 0.01em;
+}
+@keyframes candle-toast-up {
+    0%   { opacity: 0;   transform: translateX(-50%) translateY(0px)    scale(0.7); }
+    15%  { opacity: 1;   transform: translateX(-50%) translateY(-10px)  scale(1.05); }
+    70%  { opacity: 1;   transform: translateX(-50%) translateY(-44px)  scale(1); }
+    100% { opacity: 0;   transform: translateX(-50%) translateY(-70px)  scale(0.85); }
+}
+@keyframes candle-emoji-spin {
+    from { transform: rotate(-30deg) scale(0.5); }
+    to   { transform: rotate(0deg) scale(1); }
 }
 
 /* ── REDUCED MOTION ─────────────────────────── */

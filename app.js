@@ -9,6 +9,73 @@ const rand = (min, max) => min + Math.random() * (max - min);
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
+/* ── FLOATING POLAROIDS — BACKGROUND DECO ────────────────── */
+const FP_PHOTOS = [
+    { src: 'assets/ft1.jpg',           label: '🌸 Lucu!' },
+    { src: 'assets/ft2.jpg',           label: '🥳 HBD Intan' },
+    { src: 'assets/ft3.jpg',           label: '✈️ Terbang Tinggi' },
+    { src: 'assets/polaroid_bear.png', label: '🐻 Cute~' },
+    { src: 'assets/polaroid_cat.png',  label: '🐱 Meow!' },
+    { src: 'assets/polaroid_balloons.png', label: '🎈 Balon' },
+];
+
+// Zona kiri & kanan layar (hindari area tengah kartu)
+function fpSideX() {
+    const vw = window.innerWidth;
+    const mid = vw / 2;
+    const halfCard = Math.min(vw * 0.48, 280); // estimasi setengah lebar kartu
+    const margin = 18;
+    // Pilih sisi acak: kiri atau kanan
+    if (Math.random() < 0.5) {
+        // Sisi kiri
+        return rand(margin, Math.max(margin + 10, mid - halfCard - 20));
+    } else {
+        // Sisi kanan
+        return rand(mid + halfCard + 20, vw - 90 - margin);
+    }
+}
+
+function spawnFloatingPolaroid() {
+    const photo = FP_PHOTOS[Math.floor(rand(0, FP_PHOTOS.length))];
+    const animIdx = Math.floor(rand(0, 6));
+    const duration = rand(9, 17);    // detik
+    const delay    = rand(0, 2);     // detik
+
+    const wrap = document.createElement('div');
+    wrap.className = 'fp-wrap';
+
+    const fp = document.createElement('div');
+    fp.className = 'fp-photo';
+    fp.innerHTML = `
+        <img src="${photo.src}" alt="polaroid" loading="lazy">
+        <div class="fp-label">${photo.label}</div>
+    `;
+
+    // Sway wrapper
+    fp.style.animation = `fp-sway ${rand(3, 6).toFixed(1)}s ease-in-out infinite`;
+
+    wrap.appendChild(fp);
+
+    const x = fpSideX();
+    wrap.style.left    = x + 'px';
+    wrap.style.bottom  = '-110px';
+    wrap.style.animation = `fp-float-${animIdx} ${duration.toFixed(1)}s ${delay.toFixed(1)}s ease-in-out forwards`;
+
+    document.body.appendChild(wrap);
+
+    // Hapus dari DOM setelah animasi selesai
+    const totalMs = (duration + delay) * 1000 + 200;
+    setTimeout(() => wrap.remove(), totalMs);
+}
+
+// Spawn terus-menerus dengan interval acak
+function scheduleFP() {
+    spawnFloatingPolaroid();
+    setTimeout(scheduleFP, rand(1800, 3400));
+}
+// Mulai setelah sedikit delay agar halaman sudah render
+setTimeout(scheduleFP, 800);
+
 /* ── NAVIGATION ───────────────────────────────────────────── */
 const SCREENS = ['s-gift', 's-card', 's-game', 's-cake'];
 let currentScreen = 0;
@@ -707,18 +774,51 @@ document.getElementById('btn-to-cake').addEventListener('click', () => goTo(3));
 /* ── SCREEN 4: CAKE & CANDLES ────────────────── */
 let candlesLeft = 5;
 
+// Ucapan untuk setiap lilin (urutan: lilin 1 sampai 5)
+const CANDLE_MESSAGES = [
+    { emoji: '🌸', text: 'Semoga kamu selalu sehat & bahagia!' },
+    { emoji: '✨', text: 'Semua impianmu pasti terwujud!' },
+    { emoji: '💖', text: 'Kamu selalu dicintai dan disayangi!' },
+    { emoji: '🌟', text: 'Terus bersinar seperti bintang!' },
+    { emoji: '🎉', text: 'Happy Birthday Intan! Selamat ya!' },
+];
+let candleBlownCount = 0;
+
+function showCandleMessage(candleEl, msgObj) {
+    const toast = document.createElement('div');
+    toast.className = 'candle-toast';
+    toast.innerHTML = `<span class="candle-toast-emoji">${msgObj.emoji}</span><span class="candle-toast-text">${msgObj.text}</span>`;
+
+    // Posisi relatif terhadap candle-scene
+    const scene   = document.querySelector('.cake-scene');
+    const sRect   = scene.getBoundingClientRect();
+    const cRect   = candleEl.getBoundingClientRect();
+    const left    = cRect.left - sRect.left + cRect.width / 2;
+    const top     = cRect.top  - sRect.top;
+
+    toast.style.left = left + 'px';
+    toast.style.top  = top  + 'px';
+    scene.style.position = 'relative'; // ensure positioned
+    scene.appendChild(toast);
+
+    toast.addEventListener('animationend', () => toast.remove());
+}
+
 function resetCake() {
     candlesLeft = 5;
+    candleBlownCount = 0;
     document.querySelectorAll('.candle').forEach(c => {
         c.classList.remove('out');
         const fl = c.querySelector('.flame');
         if (fl) fl.style.cssText = '';
     });
+    // Hapus toast yang tersisa
+    document.querySelectorAll('.candle-toast').forEach(t => t.remove());
     document.getElementById('cake-sub').textContent = 'Ketuk setiap lilin untuk meniupnya satu per satu…';
     document.getElementById('final-popup').classList.add('hidden');
 }
 
-document.querySelectorAll('.candle').forEach(candle => {
+document.querySelectorAll('.candle').forEach((candle, idx) => {
     candle.addEventListener('click', function () {
         if (this.classList.contains('out')) return;
         this.classList.add('out');
@@ -738,6 +838,11 @@ document.querySelectorAll('.candle').forEach(candle => {
         // Petal burst from candle
         const r = this.getBoundingClientRect();
         blastConfetti(r.left + r.width/2, r.top, 16);
+
+        // Tampilkan ucapan untuk lilin ini
+        const msgObj = CANDLE_MESSAGES[candleBlownCount % CANDLE_MESSAGES.length];
+        candleBlownCount++;
+        setTimeout(() => showCandleMessage(this, msgObj), 120);
 
         candlesLeft--;
         if (candlesLeft === 0) allCandlesOut();
