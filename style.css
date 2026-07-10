@@ -955,26 +955,27 @@ body::before {
    RESPONSIVE — TABLET  (≤ 768px)
    ════════════════════════════════════════════ */
 @media (max-width: 768px) {
-    #app { width: min(96vw, 520px); }
+    #app { width: min(94vw, 500px); }
 
-    .screen { padding: 1.6rem 1.4rem 2rem; border-radius: 28px; }
+    .screen { padding: 1.5rem 1.2rem 1.8rem; border-radius: 28px; }
 
-    .hero-title  { font-size: 2.3rem; }
+    .hero-title  { font-size: 2.2rem; }
     .section-title { font-size: 1.25rem; }
 
     /* Kartu */
-    .card-book   { min-height: 500px; }
-    .polaroid    { width: 110px; }
-    .polaroid img { height: 92px; }
-    .card-msg p  { font-size: 0.92rem; }
+    .card-book   { min-height: 480px; }
+    .polaroid    { width: 30%; max-width: 120px; padding: 5px 5px 15px; }
+    .polaroid img { height: auto; aspect-ratio: 1 / 1; }
+    .polaroid p  { font-size: 0.58rem; }
+    .card-msg p  { font-size: 0.9rem; }
 
     /* Game */
-    .game-field  { height: 270px; }
+    .game-field  { height: 260px; }
 
     /* Kue */
-    .top-layer   { width: 130px; height: 48px; }
-    .mid-layer   { width: 170px; height: 50px; }
-    .bot-layer   { width: 210px; height: 54px; }
+    .top-layer   { width: 130px; height: 48px; font-size: 0.65rem; }
+    .mid-layer   { width: 170px; height: 50px; font-size: 0.8rem; }
+    .bot-layer   { width: 210px; height: 54px; font-size: 0.85rem; }
     .cake-base   { width: 240px; }
 }
 
@@ -982,129 +983,130 @@ body::before {
    RESPONSIVE — MOBILE  (≤ 480px)
    ════════════════════════════════════════════ */
 @media (max-width: 480px) {
-    #app { width: 98vw; }
+    #app { width: 95vw; }
 
     .screen {
-        padding: 1.2rem 1rem 1.6rem;
-        border-radius: 22px;
+        padding: 1.2rem 1rem 1.5rem;
+        border-radius: 20px;
     }
 
     /* ── Typography ── */
     .eyebrow     { font-size: 0.7rem; }
-    .hero-title  { font-size: 1.9rem; }
-    .hero-sub    { font-size: 0.82rem; margin-bottom: 1.3rem; }
+    .hero-title  { font-size: 1.8rem; }
+    .hero-sub    { font-size: 0.8rem; margin-bottom: 1.2rem; }
     .section-title { font-size: 1.15rem; }
-    .screen-sub  { font-size: 0.78rem; }
-    .tap-hint    { font-size: 0.72rem; }
+    .screen-sub  { font-size: 0.75rem; margin-bottom: 0.8rem; }
+    .tap-hint    { font-size: 0.7rem; }
 
     /* ── Gift Box ── */
-    .gift-box-btn { width: 120px; height: 130px; }
-    .gift-lid     { width: 100px; height: 32px; }
-    .gift-body    { width: 104px; height: 88px; }
-    .gift-bow     { font-size: 1.8rem; }
-    .gift-emoji   { font-size: 2rem; }
+    .gift-box-btn { width: 110px; height: 120px; }
+    .gift-lid     { width: 92px; height: 30px; }
+    .gift-body    { width: 96px; height: 80px; }
+    .gift-bow     { font-size: 1.6rem; }
+    .gift-emoji   { font-size: 1.8rem; }
 
     /* ── Kartu 3D ── */
-    .screen-topbar { gap: 0.3rem; }
-    .card-book     { min-height: 440px; }
-    .card-inside   { padding: 1rem 1rem; }
+    .screen-topbar { gap: 0.3rem; margin-bottom: 0.8rem; }
+    .card-book     { min-height: 420px; }
+    .card-inside   { padding: 1rem 0.8rem; justify-content: space-between; }
 
-    .polaroid-row { gap: 0.5rem; }
-    .polaroid     { width: 88px; padding: 4px 4px 14px; }
-    .polaroid img { height: 76px; }
-    .polaroid p   { font-size: 0.55rem; margin-top: 4px; }
+    .polaroid-row { gap: 0.4rem; margin-bottom: 0.8rem; }
+    .polaroid     { width: 30%; max-width: 95px; padding: 4px 4px 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .polaroid img { height: auto; aspect-ratio: 1 / 1; }
+    .polaroid p   { font-size: 0.5rem; margin-top: 3px; }
 
-    .card-greeting { font-size: 1.15rem; margin-bottom: 0.55rem; }
-    .card-msg p    { font-size: 0.82rem; line-height: 1.6; }
-    .card-sign     { font-size: 0.78rem !important; }
+    .card-greeting { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .card-msg p    { font-size: 0.78rem; line-height: 1.5; margin-bottom: 0.3rem; }
+    .card-sign     { font-size: 0.75rem !important; margin-top: 0.3rem; }
 
     /* ── Cover Card ── */
-    .cover-deco    { font-size: 2.4rem; }
-    .cover-title   { font-size: 1.25rem; }
+    .cover-deco    { font-size: 2.2rem; }
+    .cover-title   { font-size: 1.2rem; }
+    .cover-hint    { font-size: 0.7rem; }
 
     /* ── Game ── */
-    .hud-bar       { gap: 0.4rem; }
-    .hud-chip      { font-size: 0.76rem; padding: 0.25rem 0.55rem; }
-    .game-field    { height: 240px; border-radius: 18px; }
-    .basket-emoji  { font-size: 2.2rem; }
-    .overlay-icon  { font-size: 2.4rem; }
-    .overlay-title { font-size: 1.25rem; }
+    .hud-bar       { gap: 0.35rem; margin-bottom: 0.6rem; }
+    .hud-chip      { font-size: 0.72rem; padding: 0.2rem 0.5rem; }
+    .game-field    { height: 230px; border-radius: 16px; }
+    .basket-emoji  { font-size: 2rem; }
+    .overlay-icon  { font-size: 2.2rem; }
+    .overlay-title { font-size: 1.2rem; }
 
     /* ── Kue & Lilin ── */
-    .candles-row   { gap: 0.6rem; margin-bottom: 0.2rem; }
-    .flame         { font-size: 1.2rem; }
-    .candle-body   { font-size: 1.05rem; }
+    .candles-row   { gap: 0.5rem; margin-bottom: 0.2rem; }
+    .flame         { font-size: 1.1rem; }
+    .candle-body   { font-size: 1rem; }
 
-    .top-layer  { width: 110px; height: 44px; font-size: 0.42rem; }
-    .mid-layer  { width: 148px; height: 46px; font-size: 0.76rem; }
-    .bot-layer  { width: 186px; height: 50px; font-size: 0.76rem; }
-    .cake-base  { width: 210px; height: 14px; }
+    .top-layer  { width: 110px; height: 42px; font-size: 0.55rem; }
+    .mid-layer  { width: 145px; height: 44px; font-size: 0.75rem; }
+    .bot-layer  { width: 180px; height: 48px; font-size: 0.75rem; }
+    .cake-base  { width: 200px; height: 12px; }
 
     /* ── Final Modal ── */
-    .final-card  { padding: 2rem 1.4rem; border-radius: 24px; }
-    .final-anim  { font-size: 2rem; }
-    .final-title { font-size: 1.65rem; }
-    .final-wish  { font-size: 0.82rem; }
+    .final-card  { padding: 1.8rem 1.2rem; border-radius: 24px; width: 90vw; }
+    .final-anim  { font-size: 1.8rem; }
+    .final-title { font-size: 1.5rem; }
+    .final-wish  { font-size: 0.8rem; line-height: 1.5; }
 
     /* ── Troll ── */
-    .troll-card  { padding: 2rem 1.4rem; border-radius: 24px; }
-    .troll-title { font-size: 1.5rem; }
-    .troll-desc  { font-size: 0.82rem; }
-    .troll-logo-wrapper { width: 90px; height: 90px; }
+    .troll-card  { padding: 1.8rem 1.2rem; border-radius: 24px; width: 90vw; }
+    .troll-title { font-size: 1.4rem; }
+    .troll-desc  { font-size: 0.8rem; line-height: 1.5; }
+    .troll-logo-wrapper { width: 80px; height: 80px; }
 
     /* ── CTA Buttons ── */
-    .cta-btn  { font-size: 0.88rem; padding: 0.65rem 1.8rem; }
-    .pill-btn { font-size: 0.75rem; padding: 0.35rem 0.85rem; }
+    .cta-btn  { font-size: 0.85rem; padding: 0.6rem 1.6rem; }
+    .pill-btn { font-size: 0.72rem; padding: 0.3rem 0.75rem; }
 
     /* ── Candle Toast ── */
-    .candle-toast      { padding: 0.35rem 0.7rem; }
-    .candle-toast-text { font-size: 0.65rem; }
-    .candle-toast-emoji { font-size: 0.95rem; }
+    .candle-toast      { padding: 0.3rem 0.6rem; }
+    .candle-toast-text { font-size: 0.6rem; }
+    .candle-toast-emoji { font-size: 0.85rem; }
 
     /* Floating polaroid lebih kecil di HP */
-    .fp-photo img { width: 52px; height: 52px; }
-    .fp-photo     { padding: 4px 4px 13px; }
-    .fp-photo .fp-label { font-size: 0.36rem; }
+    .fp-photo img { width: 44px; height: 44px; }
+    .fp-photo     { padding: 3px 3px 11px; }
+    .fp-photo .fp-label { font-size: 0.32rem; margin-top: 2px; }
 }
 
 /* ════════════════════════════════════════════
    RESPONSIVE — MOBILE KECIL  (≤ 360px)
    ════════════════════════════════════════════ */
 @media (max-width: 360px) {
-    #app { width: 100vw; }
+    #app { width: 96vw; }
 
     .screen {
-        padding: 1rem 0.85rem 1.4rem;
-        border-radius: 18px;
+        padding: 1rem 0.7rem 1.3rem;
+        border-radius: 16px;
     }
 
-    .hero-title  { font-size: 1.65rem; }
+    .hero-title  { font-size: 1.5rem; }
     .section-title { font-size: 1rem; }
 
     /* Kartu — susun polaroid lebih rapat */
-    .card-book  { min-height: 400px; }
-    .polaroid   { width: 76px; padding: 3px 3px 12px; }
-    .polaroid img { height: 65px; }
-    .polaroid p { font-size: 0.48rem; }
-    .polaroid-row { gap: 0.35rem; }
+    .card-book  { min-height: 380px; }
+    .polaroid   { padding: 3px 3px 10px; }
+    .polaroid p { font-size: 0.45rem; }
+    .polaroid-row { gap: 0.3rem; }
 
     .card-greeting { font-size: 1rem; }
-    .card-msg p    { font-size: 0.76rem; }
+    .card-msg p    { font-size: 0.72rem; line-height: 1.45; }
+    .card-sign     { font-size: 0.7rem !important; }
 
     /* Kue lebih kecil */
-    .top-layer  { width: 96px;  height: 40px; }
-    .mid-layer  { width: 130px; height: 42px; }
-    .bot-layer  { width: 164px; height: 46px; }
-    .cake-base  { width: 188px; }
+    .top-layer  { width: 90px;  height: 38px; font-size: 0.48rem; }
+    .mid-layer  { width: 125px; height: 40px; font-size: 0.68rem; }
+    .bot-layer  { width: 160px; height: 44px; font-size: 0.68rem; }
+    .cake-base  { width: 180px; }
 
-    .candles-row { gap: 0.4rem; }
-    .flame       { font-size: 1rem; }
-    .candle-body { font-size: 0.9rem; }
+    .candles-row { gap: 0.35rem; }
+    .flame       { font-size: 0.95rem; }
+    .candle-body { font-size: 0.85rem; }
 
-    .game-field  { height: 210px; }
+    .game-field  { height: 200px; }
 
-    .final-title { font-size: 1.4rem; }
-    .troll-title { font-size: 1.3rem; }
+    .final-title { font-size: 1.3rem; }
+    .troll-title { font-size: 1.2rem; }
 }
 
 /* ════════════════════════════════════════════
@@ -1112,15 +1114,15 @@ body::before {
    ════════════════════════════════════════════ */
 @media (max-height: 600px) and (orientation: landscape) {
     body { align-items: flex-start; padding: 0.5rem 0; overflow-y: auto; }
-    #app { width: min(70vw, 420px); }
+    #app { width: min(70vw, 400px); }
 
     .screen      { padding: 1rem 1.2rem 1.2rem; }
-    .card-book   { min-height: 320px; }
-    .game-field  { height: 200px; }
-    .candles-row { gap: 0.5rem; }
+    .card-book   { min-height: 300px; }
+    .game-field  { height: 180px; }
+    .candles-row { gap: 0.4rem; }
 
-    .top-layer  { width: 100px; height: 38px; }
-    .mid-layer  { width: 135px; height: 40px; }
-    .bot-layer  { width: 170px; height: 44px; }
-    .cake-base  { width: 196px; }
+    .top-layer  { width: 90px;  height: 34px; font-size: 0.48rem; }
+    .mid-layer  { width: 125px; height: 36px; font-size: 0.68rem; }
+    .bot-layer  { width: 160px; height: 40px; font-size: 0.68rem; }
+    .cake-base  { width: 180px; }
 }
